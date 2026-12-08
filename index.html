@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="OtakuHub — descubra animes, acompanhe lançamentos e monte sua lista.">
+  <meta name="theme-color" content="#0b0b13">
+  <title>OtakuHub — seu universo de animes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="OtakuHub início"><span class="brand-mark">✦</span>otaku<span>hub</span></a>
+    <nav><a class="active" href="#inicio">Início</a><a href="#catalogo">Explorar</a><a href="#minha-lista">Minha lista <b id="nav-count">0</b></a></nav>
+    <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menu">☰</button>
+    <a class="header-cta" href="#catalogo">Descobrir anime <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> SEU PRÓXIMO UNIVERSO COMEÇA AQUI</div>
+        <h1>Histórias que<br> ficam com <em>você.</em></h1>
+        <p>Explore mundos incríveis, encontre seu próximo anime favorito e mantenha tudo organizado em um só lugar.</p>
+        <div class="hero-actions"><a class="button primary" href="#catalogo">Explorar catálogo <span>→</span></a><a class="text-link" href="#destaques">Ver destaques <span>↘</span></a></div>
+        <div class="hero-stats"><div><strong>∞</strong><span>novos mundos</span></div><i></i><div><strong>100%</strong><span>vibe otaku</span></div></div>
+      </div>
+      <div class="hero-art" aria-label="Arte abstrata inspirada em anime">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="hero-sun"></div><div class="hero-kanji">アニメ</div>
+        <div class="hero-note"><span>✦ EM DESTAQUE</span><strong>Uma aventura<br>te espera.</strong><small>Escolha seu próximo destino.</small></div>
+        <div class="floating-tag tag-top">✧ DESCUBRA</div><div class="floating-tag tag-bottom">ANIME • CULTURA • COMUNIDADE</div>
+      </div>
+    </section>
+
+    <section class="featured section" id="destaques">
+      <div class="section-heading"><div><div class="eyebrow">CURADORIA OTakuHUB</div><h2>Em <em>destaque</em></h2></div><span class="subtle">Uma seleção para começar bem.</span></div>
+      <div class="feature-grid" id="featured-grid"></div>
+    </section>
+
+    <section class="catalog section" id="catalogo">
+      <div class="section-heading catalog-heading"><div><div class="eyebrow">ACHE SUA PRÓXIMA MARATONA</div><h2>Explore o <em>catálogo</em></h2></div><span class="subtle" id="result-count">12 títulos</span></div>
+      <div class="toolbar">
+        <label class="search"><span>⌕</span><input id="search" type="search" placeholder="Buscar por nome..." autocomplete="off"><kbd>⌘ K</kbd></label>
+        <div class="filters"><select id="genre-filter" aria-label="Filtrar por gênero"><option value="Todos">Todos os gêneros</option><option>Ação</option><option>Aventura</option><option>Fantasia</option><option>Drama</option><option>Comédia</option><option>Suspense</option><option>Esporte</option></select><select id="sort-filter" aria-label="Ordenar catálogo"><option value="popular">Mais populares</option><option value="rating">Melhor avaliação</option><option value="az">Nome: A–Z</option></select></div>
+      </div>
+      <div class="chips" id="chips"><button class="chip selected" data-genre="Todos">Todos</button><button class="chip" data-genre="Ação">Ação</button><button class="chip" data-genre="Fantasia">Fantasia</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Aventura">Aventura</button><button class="chip" data-genre="Comédia">Comédia</button></div>
+      <div class="anime-grid" id="anime-grid"></div>
+      <div class="empty hidden" id="empty"><span>☁</span><h3>Nenhum anime encontrado</h3><p>Tente outro nome ou ajuste os filtros.</p><button class="button secondary" id="clear-filters">Limpar filtros</button></div>
+    </section>
+
+    <section class="watchlist section" id="minha-lista">
+      <div class="section-heading"><div><div class="eyebrow">GUARDADOS COM CARINHO</div><h2>Minha <em>lista</em></h2></div><span class="subtle">Seus favoritos salvos neste aparelho.</span></div>
+      <div class="watchlist-content" id="watchlist-content"><div class="empty-list"><span>♡</span><div><strong>Sua lista está esperando por você</strong><p>Toque no coração de um anime para guardá-lo aqui.</p></div><a href="#catalogo">Explorar animes →</a></div></div>
+    </section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">✦</span>otaku<span>hub</span></a><p>Feito para quem ama boas histórias. <span>© 2026 OtakuHub</span></p><a href="#inicio">Voltar ao topo ↑</a></footer>
+  <div class="modal hidden" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"><div class="modal-backdrop" data-close></div><div class="modal-card"><button class="modal-close" data-close aria-label="Fechar">×</button><div class="modal-poster" id="modal-poster"></div><div class="modal-info"><div class="eyebrow">DETALHES DO ANIME</div><h2 id="modal-title"></h2><div class="modal-meta" id="modal-meta"></div><p id="modal-description"></p><div class="modal-actions"><button class="button primary" id="modal-favorite">♡ Adicionar à lista</button><a class="button secondary" id="more-info" href="#" target="_blank" rel="noopener">Ver informações ↗</a></div></div></div></div>
+  <script src="script.js"></script>
+</body>
+</html>
